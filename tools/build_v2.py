@@ -123,6 +123,9 @@ NAV = [
 
 WA_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
           '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>')
+FB_URL = "https://www.facebook.com/julio.sotoquijano"
+FB_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+          '<path fill="currentColor" d="M13.5 21.9v-7.9h2.65l.4-3.07H13.5V8.98c0-.89.25-1.5 1.52-1.5h1.63V4.74c-.28-.04-1.25-.12-2.37-.12-2.35 0-3.96 1.43-3.96 4.06v2.25H7.67V14h2.65v7.9a12 12 0 0 0 3.18 0z"/></svg>')
 MAIL_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
             '<path fill="currentColor" d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.3L12 11l7.7-5.7H4.3zM20 7.2l-8 5.9-8-5.9V19h16V7.2z"/></svg>')
 
@@ -154,7 +157,8 @@ def header(active: str, title: str, description: str, preload: str = "") -> str:
       "addressRegion": "Ucayali",
       "addressCountry": "PE"
     },
-    "founder": { "@type": "Person", "name": "Julio César Soto Quijano" }
+    "founder": { "@type": "Person", "name": "Julio César Soto Quijano" },
+    "sameAs": ["https://www.facebook.com/julio.sotoquijano"]
   }
   </script>"""
     return f"""<!DOCTYPE html>
@@ -216,6 +220,7 @@ def footer() -> str:
           </ul>
           <div class="social-media">
             <a href="{GENERAL_WA}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_SVG}</a>
+            <a href="{FB_URL}" target="_blank" rel="noopener" aria-label="Facebook de Julio Cesar Soto Quijano, dueño de Raíces y Surcos">{FB_SVG}</a>
             <a href="contacto.html" aria-label="Ir a la página de contacto">{MAIL_SVG}</a>
           </div>
         </div>
@@ -355,6 +360,7 @@ def page_dueno() -> str:
           </div>
           <div class="social-media">
             <a href="{GENERAL_WA}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_SVG}</a>
+            <a href="{FB_URL}" target="_blank" rel="noopener" aria-label="Facebook de Julio Cesar Soto Quijano, dueño de Raíces y Surcos">{FB_SVG}</a>
             <a href="productos.html" aria-label="Ver productos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 12h14M13 5l7 7-7 7-1.8-1.8 5.2-5.2H5z"/></svg></a>
           </div>
         </div>
@@ -519,6 +525,7 @@ def page_contacto() -> str:
       <div class="container contact-wrap">
         <h1 class="heading reveal">Contácta<span>nos</span></h1>
         <p class="contact-line reveal">WhatsApp y celular: <a href="{GENERAL_WA}" target="_blank" rel="noopener"><strong>995 783 959</strong></a></p>
+        <p class="contact-line reveal">Facebook del dueño: <a href="{FB_URL}" target="_blank" rel="noopener"><strong>Julio Cesar Soto Quijano</strong></a></p>
         <p class="contact-line reveal">Dirección: Jr. Aguaytía 126, Aguaytía · Padre Abad · Ucayali</p>
         <p class="contact-line reveal">Prof. Julio César Soto Quijano — diseñador y atención en tienda</p>
         <p class="center-actions reveal"><a class="btn btn-small" href="https://www.google.com/maps/search/?api=1&query=Jr.+Aguayt%C3%ADa+126%2C+Aguayt%C3%ADa%2C+Padre+Abad" target="_blank" rel="noopener">Cómo llegar</a></p>
