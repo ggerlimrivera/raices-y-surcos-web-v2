@@ -182,7 +182,7 @@ def header(active: str, title: str, description: str, preload: str = "") -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">{preload_html}
-  <link rel="stylesheet" href="styles.css?v=20261214">{jsonld_html}
+  <link rel="stylesheet" href="styles.css?v=20261216">{jsonld_html}
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -250,7 +250,7 @@ def footer() -> str:
   <script defer src="lib/gsap.min.js"></script>
   <script defer src="lib/ScrollTrigger.min.js"></script>
   <script defer src="lib/manifest.js?v=20261214"></script>
-  <script defer src="main.js?v=20261214"></script>
+  <script defer src="main.js?v=20261216"></script>
 </body>
 </html>
 """
@@ -486,9 +486,35 @@ def portfolio_box(slug: str, note: str) -> str:
 """
 
 
+# Videos promocionales (carpeta agregar/): assets/video/<slug>.mp4 + póster .webp
+VIDEOS = [
+    ("papa-noel-grinch", "Papá Noel y el Grinch — disfraces navideños"),
+    ("mascaras-1", "Alquiler de máscaras"),
+    ("osito-romantico", "El Osito Romántico — detalles y sorpresas"),
+    ("botargas", "Alquiler de botargas"),
+    ("mascaras-2", "Máscaras de terror y personajes"),
+    ("ojotas-llaquis", "Alquiler de ojotas o llaquis"),
+    ("detalles-tienda", "Detalles Raíces y Surcos en tienda"),
+    ("trajes-alegoricos", "Alquiler de trajes alegóricos"),
+    ("cuy-loquillo", "El Cuy Loquillo — la sorpresa que baila"),
+    ("collage-tienda", "Nuestra tienda y eventos"),
+    ("conjunto-tipico", "Conjunto típico — bombo baile"),
+]
+
+
+def video_box(slug: str, caption: str) -> str:
+    e = html.escape(caption, quote=True)
+    return f"""          <figure class="video-box reveal">
+            <video muted loop playsinline preload="none" data-autoplay poster="assets/img/{slug}-poster.webp?v=20261216" aria-label="{e}"><source src="assets/video/{slug}.mp4?v=20261216" type="video/mp4"></video>
+            <figcaption>{e}</figcaption>
+          </figure>
+"""
+
+
 def page_portafolio() -> str:
     scene = "".join(portfolio_box(s, "En escena") for s in PORTFOLIO_SCENE)
     detail = "".join(portfolio_box(s, "Detalle del traje") for s in PORTFOLIO_DETAIL)
+    videos = "".join(video_box(s, c) for s, c in VIDEOS)
     body = f"""
     <section class="section" id="portafolio">
       <div class="container">
@@ -507,6 +533,11 @@ def page_portafolio() -> str:
         <h2 class="group-title"><span>DETALLES DE LOS PRODUCTOS</span></h2>
         <div class="portfolio-container">
 {detail}        </div>
+
+        <h2 class="group-title"><span>VIDEOS PROMOCIONALES</span></h2>
+        <p class="section-intro reveal">Clips de nuestros servicios en movimiento: máscaras y botargas, ojotas o llaquis, detalles sorpresa, Papá Noel y el Grinch, trajes alegóricos y el conjunto típico al ritmo del bombo baile. Toca un video para pausarlo o seguirlo.</p>
+        <div class="video-grid">
+{videos}        </div>
 
         <p class="center-actions reveal"><a class="btn" href="productos.html">Ver todos los productos</a> <a class="btn btn-outline-dark" href="{GENERAL_WA}" target="_blank" rel="noopener">Reservar por WhatsApp</a></p>
       </div>
