@@ -488,18 +488,19 @@ def portfolio_box(slug: str, note: str) -> str:
 
 # Videos promocionales (carpeta agregar/): assets/video/<slug>.mp4 + póster .webp
 VIDEOS = [
-    ("papa-noel-grinch", "Papá Noel y el Grinch — disfraces navideños"),
-    ("mascaras-1", "Alquiler de máscaras"),
-    ("osito-romantico", "El Osito Romántico — detalles y sorpresas"),
-    ("botargas", "Alquiler de botargas"),
-    ("mascaras-2", "Máscaras de terror y personajes"),
-    ("ojotas-llaquis", "Alquiler de ojotas o llaquis"),
+    ("papa-noel-grinch", "Papá Noel y el Grinch — venta y alquiler"),
+    ("mascaras-1", "Máscaras — venta y alquiler"),
+    ("osito-romantico", "El Osito Romántico — detalles en venta"),
+    ("botargas", "Botargas — venta y alquiler"),
+    ("mascaras-2", "Máscaras de personajes — venta y alquiler"),
+    ("ojotas-llaquis", "Ojotas o llaquis — venta y alquiler"),
     ("detalles-tienda", "Detalles Raíces y Surcos en tienda"),
     ("trajes-alegoricos", "Alquiler de trajes alegóricos"),
-    ("cuy-loquillo", "El Cuy Loquillo — la sorpresa que baila"),
+    ("cuy-loquillo", "El Cuy Loquillo — sorpresa en venta"),
     ("collage-tienda", "Nuestra tienda y eventos"),
     ("conjunto-tipico", "Conjunto típico — bombo baile"),
 ]
+SELL_WA = "https://wa.me/51995783959?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20productos%20en%20venta%20de%20Ra%C3%ADces%20y%20Surcos."
 
 
 def video_box(slug: str, caption: str) -> str:
@@ -535,9 +536,10 @@ def page_portafolio() -> str:
 {detail}        </div>
 
         <h2 class="group-title"><span>VIDEOS PROMOCIONALES</span></h2>
-        <p class="section-intro reveal">Clips de nuestros servicios en movimiento: máscaras y botargas, ojotas o llaquis, detalles sorpresa, Papá Noel y el Grinch, trajes alegóricos y el conjunto típico al ritmo del bombo baile. Toca un video para pausarlo o seguirlo.</p>
+        <p class="section-intro reveal">Clips de venta y alquiler en movimiento: máscaras y botargas, ojotas o llaquis, detalles sorpresa, Papá Noel y el Grinch, trajes alegóricos y el conjunto típico al ritmo del bombo baile. Toca un video para pausarlo o seguirlo.</p>
         <div class="video-grid">
 {videos}        </div>
+        <p class="section-intro reveal">Todos estos también están <strong>en venta</strong> en tienda (Jr. Aguaytía 126): máscaras, botargas, ojotas o llaquis, detalles sorpresa y disfraces navideños. Consulta precio y disponibilidad por WhatsApp: <a href="{SELL_WA}" target="_blank" rel="noopener"><strong>995 783 959</strong></a>.</p>
 
         <p class="center-actions reveal"><a class="btn" href="productos.html">Ver todos los productos</a> <a class="btn btn-outline-dark" href="{GENERAL_WA}" target="_blank" rel="noopener">Reservar por WhatsApp</a></p>
       </div>
